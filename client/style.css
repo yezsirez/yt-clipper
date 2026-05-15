@@ -1,0 +1,151 @@
+:root {
+  --primary: #00f2ff;
+  --secondary: #7000ff;
+  --bg: #050505;
+  --card-bg: rgba(15, 15, 15, 0.7);
+  --border: rgba(255, 255, 255, 0.1);
+  /* New scaling variable to make adjustments easy */
+  --scale-factor: 1.2; 
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  background-image: 
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 60px 60px; /* Scaled up grid */
+  color: white;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  width: 500px; /* Bigger glow */
+  height: 500px;
+  background: var(--secondary);
+  filter: blur(180px);
+  opacity: 0.15;
+  z-index: -1;
+}
+
+.container {
+  width: 100%;
+  /* Increased from 450px to 650px */
+  max-width: 650px; 
+  padding: 40px;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  /* Increased padding for a more premium feel */
+  padding: 60px; 
+  border-radius: 32px;
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.8);
+  position: relative;
+  overflow: hidden;
+}
+
+h1 {
+  margin-bottom: 32px;
+  /* Increased from 32px to 48px */
+  font-size: 48px;
+  font-weight: 900;
+  letter-spacing: -2px;
+  background: linear-gradient(to right, #fff, #888);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+input {
+  width: 100%;
+  /* Larger input fields */
+  padding: 20px 24px;
+  font-size: 18px;
+  background: rgba(255, 255, 255, 0.03);
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 24px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  border-color: var(--primary);
+  background: rgba(0, 242, 255, 0.05);
+  box-shadow: 0 0 20px rgba(0, 242, 255, 0.15);
+}
+
+/* Scaled Slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  background: transparent;
+  margin: 50px 0;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 8px; /* Thicker track */
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 28px; /* Larger thumb */
+  width: 28px;
+  border-radius: 50%;
+  background: var(--primary);
+  margin-top: -10px;
+  box-shadow: 0 0 20px var(--primary);
+  cursor: pointer;
+  border: 3px solid #fff;
+}
+
+button {
+  width: 100%;
+  padding: 22px; /* Chunky, modern button */
+  background: white;
+  color: black;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 20px; /* Larger text */
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-top: 10px;
+}
+
+button:hover {
+  background: var(--primary);
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 15px 30px rgba(0, 242, 255, 0.4);
+}
+
+.times {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 18px; /* Bigger data readout */
+  color: #aaa;
+  font-weight: 500;
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>YouTube Clipper</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/nouislider@15.7.1/dist/nouislider.min.js"></script>
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/nouislider@15.7.1/dist/nouislider.min.css"
+  />
+</head>
+<body>
+
+<div class="container">
+
+  <h1>YouTube Clipper</h1>
+
+  <div class="card">
+
+    <input
+      type="text"
+      id="url"
+      placeholder="Paste YouTube URL..."
+    />
+
+    <div id="slider"></div>
+
+    <div class="times">
+      <span id="startLabel">00:00</span>
+      <span id="endLabel">00:30</span>
+    </div>
+
+    <button id="downloadBtn">
+      Download Clip
+    </button>
+
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
