@@ -46,7 +46,7 @@ document.getElementById("downloadBtn")
     formatTime(values[1]);
 
   const response = await fetch(
-    "http://localhost:3000/clip",
+    "https://yt-clipper-nrvb.onrender.com/clip",
     {
       method: "POST",
       headers: {
